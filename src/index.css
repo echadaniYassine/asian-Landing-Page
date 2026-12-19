@@ -68,6 +68,10 @@
   ::selection {
     @apply bg-accent text-on-accent;
   }
+  /* A soft halo in the page colour keeps text readable over the 3D scene. */
+  main :where(h1, h2, p, dt, dd, li) {
+    text-shadow: 0 0 18px var(--at-bg), 0 0 4px var(--at-bg);
+  }
   :focus-visible {
     @apply outline-2 outline-offset-4 outline-accent-2;
   }
