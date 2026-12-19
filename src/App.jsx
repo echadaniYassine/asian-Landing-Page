@@ -6,6 +6,7 @@ import Header from './components/layout/Header';
 import Hero from './components/sections/Hero';
 import Story from './components/sections/Story';
 import Menu from './components/sections/Menu';
+import Visit from './components/sections/Visit';
 import Footer from './components/footer';
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
             <Hero />
             <Story />
             <Menu />
+            <Visit />
           </main>
           <Footer />
         </Router>
