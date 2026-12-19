@@ -59,6 +59,7 @@ const fr = {
     all: 'Tout',
     categories: { rolls: 'Rolls spéciaux', nigiri: 'Nigiri & Sashimi' },
     currency: 'DH',
+    pieces: 'pièces',
     dishes: {
       california: 'Crabe, avocat et concombre enroulés dans l’algue et le riz à sushi.',
       spicyTuna: 'Thon frais mélangé à une mayonnaise épicée, enroulé dans l’algue et le riz à sushi.',

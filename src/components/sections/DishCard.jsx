@@ -1,4 +1,4 @@
-export default function DishCard({ dish, description, categoryLabel, currency }) {
+export default function DishCard({ dish, description, categoryLabel, currency, piecesLabel }) {
   return (
     <article
       data-tilt
@@ -16,7 +16,10 @@ export default function DishCard({ dish, description, categoryLabel, currency })
           className="relative w-[72%] transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3"
         />
       </div>
-      <p className="text-[11px] font-semibold tracking-[0.12em] text-accent-2 uppercase">{categoryLabel}</p>
+      <p className="text-[11px] font-semibold tracking-[0.12em] text-accent-2 uppercase">
+        {categoryLabel}
+        {dish.pieces && <span className="text-muted"> · {dish.pieces} {piecesLabel}</span>}
+      </p>
       <div className="flex items-baseline justify-between gap-4">
         <h3 className="font-display text-[21px] font-bold md:text-2xl">{dish.name}</h3>
         <p className="shrink-0 font-semibold">

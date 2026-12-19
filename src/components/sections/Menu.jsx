@@ -91,7 +91,7 @@ export default function Menu() {
           className="flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:scroll-px-10 md:gap-6 md:px-10 lg:scroll-px-20 lg:px-20 [&::-webkit-scrollbar]:hidden"
         >
           {visible.map((d) => (
-            <DishCard key={d.id} dish={d} description={t.menu.dishes[d.id]} categoryLabel={t.menu.categories[d.category]} currency={t.menu.currency} />
+            <DishCard key={d.id} dish={d} description={t.menu.dishes[d.id]} categoryLabel={t.menu.categories[d.category]} currency={t.menu.currency} piecesLabel={t.menu.pieces} />
           ))}
           <span aria-hidden="true" className="w-1 shrink-0" />
         </div>

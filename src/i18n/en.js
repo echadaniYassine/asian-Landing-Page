@@ -59,6 +59,7 @@ const en = {
     all: 'All',
     categories: { rolls: 'Specialty Rolls', nigiri: 'Nigiri & Sashimi' },
     currency: 'DH',
+    pieces: 'pcs',
     dishes: {
       california: 'Crab, avocado, and cucumber wrapped in seaweed and sushi rice.',
       spicyTuna: 'Fresh tuna mixed with spicy mayo, wrapped in seaweed and sushi rice.',
