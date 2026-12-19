@@ -13,18 +13,19 @@ Landing page for **Asian Taste**, a Japanese restaurant in Maarif, Casablanca. I
 - React 19 and Vite (migrated from create-react-app)
 - Tailwind CSS 4, with the colour tokens in `src/index.css` (`@theme`) and no hard-coded colours in components
 - GSAP with ScrollTrigger, and Lenis for smooth scroll
+- Three.js for the 3D petal scene in the hero (loaded in its own chunk after the page is idle)
 - Vitest and React Testing Library
 
 ## Features
 
-- **Hero** with layered parallax (bowl, lacquer disc, gold rings), a steam effect and a staggered title intro
+- **Hero** with a Three.js scene of drifting cherry-blossom petals (one instanced mesh, follows the pointer and the theme colours, paused off screen), layered parallax (bowl, lacquer disc, gold rings), a steam effect and a staggered title intro
 - **Story** section with the restaurant's text and three highlights
 - **Signature menu** with a category filter. On desktop the section pins and the cards scroll sideways as you scroll down. On mobile it is a swipeable row.
 - **Visit** section with opening hours, address, phone numbers, map and a contact form (Formspree)
 - **Light and dark themes**, saved in the browser and set before the first paint
 - **English and French**, saved in the browser
 - Magnetic buttons and card tilt on desktop (fine pointer only)
-- `prefers-reduced-motion` turns smooth scroll, parallax and reveals off
+- `prefers-reduced-motion` turns smooth scroll, parallax, reveals and the 3D scene off
 
 ## Accessibility
 
@@ -36,12 +37,12 @@ Measured locally on the production build (`vite preview`) with Lighthouse 12, mo
 
 | | Before (CRA) | After |
 |---|---|---|
-| Performance | 75 | 95 |
+| Performance | 75 | 91–94 |
 | Accessibility | 82 | 100 |
 | Best practices | 96 | 100 |
 | SEO | 100 | 100 |
-| Largest Contentful Paint | 13.9 s | 2.9 s |
-| Total page weight | 3,442 KiB | 731 KiB |
+| Largest Contentful Paint | 13.9 s | 3.0–3.4 s |
+| Total page weight | 3,442 KiB | 867 KiB |
 
 The Google Maps embed was blocked in the test environment, so a real visit loads a bit more.
 
@@ -65,6 +66,7 @@ src/
   data/                 menu and contact details
   i18n/                 en.js, fr.js
   motion/               smooth scroll, parallax, reveals, pinned menu
+  three/                3D petal scene
 public/images/          optimised WebP photos
 ```
 
