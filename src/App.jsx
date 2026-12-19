@@ -7,7 +7,7 @@ import Hero from './components/sections/Hero';
 import Story from './components/sections/Story';
 import Menu from './components/sections/Menu';
 import Visit from './components/sections/Visit';
-import Footer from './components/footer';
+import Footer from './components/layout/Footer';
 
 function App() {
   return (
