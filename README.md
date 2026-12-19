@@ -13,12 +13,12 @@ Landing page for **Asian Taste**, a Japanese restaurant in Maarif, Casablanca. I
 - React 19 and Vite (migrated from create-react-app)
 - Tailwind CSS 4, with the colour tokens in `src/index.css` (`@theme`) and no hard-coded colours in components
 - GSAP with ScrollTrigger, and Lenis for smooth scroll
-- Three.js for the 3D scene behind the whole page (loaded in its own chunk, after the page is idle)
+- Three.js for the scroll-driven 3D sushi roll (loaded in its own chunk, after the page is idle)
 - Vitest and React Testing Library
 
 ## Features
 
-- **3D sushi turntable** behind the whole site: maki, nigiri, edamame, chopsticks and pickled ginger turning slowly in a field of sesame seeds, with warm lantern light. The camera moves to a new shot for each section as you scroll, eases toward the mouse, and follows the light and dark theme. Each food type is one instanced mesh, items shrink away when the camera gets close so they don't cover the text, and it pauses when the tab is hidden. On phones it uses fewer items and starts after the first touch or scroll.
+- **A sushi roll made as you scroll** (Three.js). The page has four empty slots, and one roll travels between them, one step of the recipe in each: ingredients hover over nori and rice on a bamboo mat in the hero, sesame falls and the mat rolls the maki in the story, a knife cuts six pieces that turn to show their centre in "From the counter", and the pieces are plated with wasabi, ginger and chopsticks in "Ready to taste?". The sheet is really rolled (its vertices are curled every frame), the roll follows the mouse, and it shrinks away between slots. When the 3D is off, the slots show the food photos instead.
 - **Hero** with layered parallax (bowl, lacquer disc, gold rings), a steam effect and a staggered title intro
 - **Story** section with the restaurant's text and three highlights
 - **Signature menu** with a category filter. On desktop the section pins and the cards scroll sideways as you scroll down. On mobile it is a swipeable row.
@@ -38,11 +38,11 @@ Measured locally on the production build (`vite preview`) with Lighthouse 12, mo
 
 | | Before (CRA) | After |
 |---|---|---|
-| Performance | 75 | 94–95 |
+| Performance | 75 | 92–95 |
 | Accessibility | 82 | 100 |
 | Best practices | 96 | 100 |
 | SEO | 100 | 100 |
-| Largest Contentful Paint | 13.9 s | 3.0 s |
+| Largest Contentful Paint | 13.9 s | 3.0–3.3 s |
 | Total page weight | 3,442 KiB | 733 KiB |
 
 The Google Maps embed was blocked in the test environment, so a real visit loads a bit more. On phones the 3D scene only starts after the first touch or scroll, so it is not part of the mobile score; it adds about 145 KiB (gzip) when it loads.
@@ -61,13 +61,13 @@ npm run build    # production build in /build
 ```
 src/
   components/layout/    Header, Footer
-  components/sections/  Hero, Story, Menu, DishCard, Visit, ContactForm
+  components/sections/  Hero, Story, Craft, Menu, DishCard, Closing, Visit, ContactForm
   components/ui/        Button, Kicker, Wordmark, ThemeToggle, LanguageSwitch
   context/              theme and language providers
   data/                 menu and contact details
   i18n/                 en.js, fr.js
   motion/               smooth scroll, parallax, reveals, pinned menu
-  three/                3D sushi scene and its textures
+  three/                3D sushi roll scene and its textures
 public/images/          optimised WebP photos
 ```
 
