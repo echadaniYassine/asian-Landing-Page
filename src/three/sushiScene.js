@@ -1,4 +1,5 @@
 import {
+  ACESFilmicToneMapping,
   AmbientLight,
   BoxGeometry,
   BufferAttribute,
@@ -14,9 +15,11 @@ import {
   Matrix4,
   Mesh,
   MeshBasicMaterial,
+  MeshPhysicalMaterial,
   MeshStandardMaterial,
   Object3D,
   PerspectiveCamera,
+  PMREMGenerator,
   PlaneGeometry,
   Points,
   PointsMaterial,
@@ -29,7 +32,17 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three';
-import { dotTexture, glowTexture, noriTexture, riceTexture } from './textures';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import {
+  avocadoTexture,
+  cucumberTexture,
+  dotTexture,
+  glowTexture,
+  noriTexture,
+  riceTextures,
+  salmonTexture,
+  woodTextures,
+} from './textures';
 
 /*
   "From the counter": one sushi roll is made while you scroll down the page.
@@ -79,52 +92,103 @@ function sheet(sStart, sEnd, segments) {
   return g;
 }
 
-function petalGeometry() {
+function petalGeometry({ notch = false, cup = 0 } = {}) {
   const s = new Shape();
   s.moveTo(0, 0);
-  s.bezierCurveTo(-0.5, 0.3, -0.45, 1, 0, 1.15);
-  s.bezierCurveTo(0.45, 1, 0.5, 0.3, 0, 0);
-  const g = new ShapeGeometry(s, 6);
+  if (notch) {
+    // sakura petal: round with a small notch at the tip
+    s.bezierCurveTo(-0.55, 0.25, -0.55, 0.95, -0.14, 1.12);
+    s.lineTo(0, 1.0);
+    s.lineTo(0.14, 1.12);
+    s.bezierCurveTo(0.55, 0.95, 0.55, 0.25, 0, 0);
+  } else {
+    s.bezierCurveTo(-0.5, 0.3, -0.45, 1, 0, 1.15);
+    s.bezierCurveTo(0.45, 1, 0.5, 0.3, 0, 0);
+  }
+  const g = new ShapeGeometry(s, 8);
+  if (cup) {
+    // curl the sides up a little so it catches the light like a real petal
+    const pos = g.attributes.position;
+    for (let i = 0; i < pos.count; i++) pos.setZ(i, cup * pos.getX(i) * pos.getX(i) - cup * 0.15 * pos.getY(i));
+    g.computeVertexNormals();
+  }
   g.rotateX(-Math.PI / 2);
   return g;
+}
+
+/** Push vertices in and out a little so shapes look hand made, not machined. */
+function roughen(geo, amount, seed = 1) {
+  const pos = geo.attributes.position;
+  const n = (x, y, z) => {
+    const h = Math.sin(x * 12.9898 + y * 78.233 + z * 37.719 + seed) * 43758.5453;
+    return (h - Math.floor(h)) * 2 - 1;
+  };
+  const v = new Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i);
+    const k = 1 + n(Math.round(v.x * 40), Math.round(v.y * 40), Math.round(v.z * 40)) * amount;
+    pos.setXYZ(i, v.x * k, v.y, v.z * k);
+  }
+  geo.computeVertexNormals();
+  return geo;
 }
 
 export function createSushiScene(canvas, { lite = false, onReady } = {}) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: lite ? 'low-power' : 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, lite ? 1.25 : 1.75));
+  renderer.toneMapping = ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1;
 
   const scene = new Scene();
+  // Soft studio reflections: makes the fish, nori and knife look like real materials.
+  const pmrem = new PMREMGenerator(renderer);
+  const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
+  scene.environment = envRT.texture;
+  scene.environmentIntensity = 0.55;
+  pmrem.dispose();
   const camera = new PerspectiveCamera(35, 1, 0.1, 60);
   camera.position.set(0, 0, 12);
-  const ambient = new AmbientLight('#fff4e6', 1.5);
-  const key = new DirectionalLight('#ffe7c4', 2.4);
-  key.position.set(4, 8, 6);
-  const rim = new DirectionalLight('#ffb38a', 0.9);
-  rim.position.set(-6, 2, -4);
+  const ambient = new AmbientLight('#fff1e0', 0.35);
+  const key = new DirectionalLight('#fff0dc', 2.2);
+  key.position.set(3, 9, 5);
+  const rim = new DirectionalLight('#ffc9a0', 1.2);
+  rim.position.set(-6, 3, -5);
   scene.add(ambient, key, rim);
 
-  const disposables = [];
+  const disposables = [envRT];
   const keep = (x) => {
     disposables.push(x);
     return x;
   };
 
   // ---------- Materials ----------
-  const riceMap = keep(riceTexture());
-  riceMap.wrapS = riceMap.wrapT = RepeatWrapping;
-  riceMap.repeat.set(3, 3);
-  const rice = keep(new MeshStandardMaterial({ map: riceMap, roughness: 0.95, side: DoubleSide }));
-  const nori = keep(new MeshStandardMaterial({ map: keep(noriTexture()), roughness: 0.55, side: DoubleSide }));
-  const bamboo = keep(new MeshStandardMaterial({ color: '#d8b36a', roughness: 0.65, transparent: true }));
-  const filling = keep(new MeshStandardMaterial({ roughness: 0.45 }));
-  const steel = keep(new MeshStandardMaterial({ color: '#d9dde2', metalness: 0.9, roughness: 0.25 }));
-  const handle = keep(new MeshStandardMaterial({ color: '#3b2a20', roughness: 0.6 }));
-  const wood = keep(new MeshStandardMaterial({ color: '#b98049', roughness: 0.7 }));
-  const wasabi = keep(new MeshStandardMaterial({ color: '#9cbf3b', roughness: 0.8 }));
-  const ginger = keep(new MeshStandardMaterial({ color: '#f2b0a0', roughness: 0.4, side: DoubleSide }));
+  const riceTex = riceTextures(lite ? 128 : 256);
+  [riceTex.map, riceTex.bump].forEach((t) => keep(t).repeat.set(3, 3));
+  const rice = keep(new MeshStandardMaterial({ map: riceTex.map, bumpMap: riceTex.bump, bumpScale: 2.5, roughness: 0.72, side: DoubleSide }));
+  const noriMap = keep(noriTexture());
+  noriMap.repeat.set(2, 1);
+  const nori = keep(
+    new MeshPhysicalMaterial({ map: noriMap, bumpMap: noriMap, bumpScale: 1.2, roughness: 0.5, sheen: 0.3, sheenColor: '#30472c', sheenRoughness: 0.5, side: DoubleSide }),
+  );
+  const bambooTex = woodTextures('#d2b072');
+  const bamboo = keep(new MeshStandardMaterial({ map: keep(bambooTex.map), bumpMap: keep(bambooTex.bump), bumpScale: 1.5, roughness: 0.55, transparent: true }));
+  const salmon = keep(new MeshPhysicalMaterial({ map: keep(salmonTexture()), roughness: 0.35, clearcoat: 0.5, clearcoatRoughness: 0.35 }));
+  const avocado = keep(new MeshStandardMaterial({ map: keep(avocadoTexture()), roughness: 0.45 }));
+  const cucumber = keep(new MeshStandardMaterial({ map: keep(cucumberTexture()), roughness: 0.4 }));
+  const FILLINGS = [salmon, avocado, cucumber];
+  const steel = keep(new MeshStandardMaterial({ color: '#e4e7ea', metalness: 1, roughness: 0.18 }));
+  const handle = keep(new MeshStandardMaterial({ color: '#2a1d16', roughness: 0.55 }));
+  const boardTex = woodTextures('#8f5a30');
+  [boardTex.map, boardTex.bump].forEach((t) => keep(t).repeat.set(1, 1.5));
+  const wood = keep(new MeshStandardMaterial({ map: boardTex.map, bumpMap: boardTex.bump, bumpScale: 2, roughness: 0.62 }));
+  const stickTex = woodTextures('#c9a173');
+  keep(stickTex.bump);
+  const stickWood = keep(new MeshStandardMaterial({ map: keep(stickTex.map), roughness: 0.5 }));
+  const wasabi = keep(new MeshStandardMaterial({ color: '#8fae3a', roughness: 0.9, bumpMap: riceTex.bump, bumpScale: 1 }));
+  const ginger = keep(
+    new MeshPhysicalMaterial({ color: '#f4c2ae', roughness: 0.28, clearcoat: 0.6, transparent: true, opacity: 0.88, side: DoubleSide }),
+  );
   const shadowMat = keep(new MeshBasicMaterial({ map: keep(glowTexture()), color: '#000000', transparent: true, opacity: 0.3, depthWrite: false }));
-
-  const FILL_COLORS = ['#f07b4f', '#8fbf4a', '#d8e8b0']; // salmon, avocado, cucumber
 
   // ---------- Scene graph: root (slot position) > tilt (pointer) > content ----------
   const root = new Group();
@@ -150,21 +214,21 @@ export function createSushiScene(canvas, { lite = false, onReady } = {}) {
   content.add(rollGroup);
 
   const SLATS = lite ? 18 : 26;
-  const slatGeo = keep(new CylinderGeometry(0.035, 0.035, W * 1.1, 6));
+  const slatGeo = keep(new CylinderGeometry(0.038, 0.038, W * 1.1, 10));
   slatGeo.rotateZ(Math.PI / 2);
   const slats = new InstancedMesh(slatGeo, bamboo, SLATS);
+  const slatTint = new Color();
+  for (let i = 0; i < SLATS; i++) slats.setColorAt(i, slatTint.setHSL(0.11 + Math.random() * 0.02, 0.35, 0.78 + Math.random() * 0.18));
   rollGroup.add(slats);
 
-  const fillGeo = keep(new CylinderGeometry(1, 1, W * 0.96, 14));
+  const fillGeo = keep(new CylinderGeometry(1, 1, W * 0.96, 24));
   fillGeo.rotateZ(Math.PI / 2);
   const fills = [
-    { s: 0.5, r: 0.09, hover: [0, 1.4, 0.2] },
-    { s: 0.7, r: 0.085, hover: [0.2, 1.9, -0.2] },
-    { s: 0.9, r: 0.07, hover: [-0.2, 1.65, 0.5] },
+    { s: 0.5, r: 0.12, hover: [0, 1.4, 0.2] },
+    { s: 0.72, r: 0.1, hover: [0.2, 1.9, -0.2] },
+    { s: 0.92, r: 0.085, hover: [-0.2, 1.65, 0.5] },
   ].map((f, i) => {
-    const m = new Mesh(fillGeo, keep(filling.clone()));
-    m.material.color.set(FILL_COLORS[i]);
-    disposables.push(m.material);
+    const m = new Mesh(fillGeo, FILLINGS[i]);
     m.scale.set(1, f.r, f.r);
     rollGroup.add(m);
     return { ...f, mesh: m };
@@ -192,22 +256,24 @@ export function createSushiScene(canvas, { lite = false, onReady } = {}) {
   knife.add(blade, grip);
   content.add(knife);
 
-  const pieceRice = keep(new CylinderGeometry(R0 - 0.03, R0 - 0.03, W / PIECES - 0.04, 28));
-  const pieceNori = keep(new CylinderGeometry(R0, R0, W / PIECES - 0.05, 28, 1, true));
-  const pieceFill = keep(new CylinderGeometry(1, 1, W / PIECES - 0.035, 12));
+  const pieceRice = keep(roughen(new CylinderGeometry(R0 - 0.025, R0 - 0.025, W / PIECES - 0.04, 40, 2), 0.04, 3));
+  const pieceNori = keep(new CylinderGeometry(R0, R0, W / PIECES - 0.05, 40, 1, true));
+  const pieceFill = keep(roughen(new CylinderGeometry(1, 1, W / PIECES - 0.035, 18), 0.08, 7));
   const pieces = new Group();
   const riceIM = new InstancedMesh(pieceRice, rice, PIECES);
   const noriIM = new InstancedMesh(pieceNori, nori, PIECES);
-  const fillIM = new InstancedMesh(pieceFill, filling, PIECES * 3);
-  [riceIM, noriIM, fillIM].forEach((m) => {
+  const fillIMs = FILLINGS.map((mat) => new InstancedMesh(pieceFill, mat, PIECES));
+  [riceIM, noriIM, ...fillIMs].forEach((m) => {
     m.frustumCulled = false;
     pieces.add(m);
   });
-  const tint = new Color();
-  for (let i = 0; i < PIECES * 3; i++) fillIM.setColorAt(i, tint.set(FILL_COLORS[i % 3]));
+  // each piece is cut by hand: a slightly different size and turn
+  const pieceJitter = Array.from({ length: PIECES }, () => ({ s: 0.97 + Math.random() * 0.06, r: Math.random() * Math.PI * 2 }));
+  const qSpin = new Quaternion();
+  const AXIS_Y = new Vector3(0, 1, 0);
   const FILL_OFFSETS = [0, 1, 2].map((k) => {
     const a = (k / 3) * Math.PI * 2 + 0.4;
-    return new Matrix4().compose(new Vector3(Math.cos(a) * 0.12, 0, Math.sin(a) * 0.12), new Quaternion(), new Vector3(0.08 - k * 0.008, 1, 0.08 - k * 0.008));
+    return new Matrix4().compose(new Vector3(Math.cos(a) * 0.115, 0, Math.sin(a) * 0.115), new Quaternion(), new Vector3(0.11 - k * 0.012, 1, 0.11 - k * 0.012));
   });
   content.add(pieces);
 
@@ -219,7 +285,7 @@ export function createSushiScene(canvas, { lite = false, onReady } = {}) {
     f.position.set(x, -0.18, 0);
     return f;
   });
-  const wasabiBlob = new Mesh(keep(new SphereGeometry(0.2, 16, 12)), wasabi);
+  const wasabiBlob = new Mesh(keep(roughen(new SphereGeometry(0.2, 28, 20), 0.12, 5)), wasabi);
   wasabiBlob.scale.set(1, 0.65, 1.1);
   wasabiBlob.position.set(1.35, 0.17, 0.55);
   const gingerGroup = new Group();
@@ -232,9 +298,9 @@ export function createSushiScene(canvas, { lite = false, onReady } = {}) {
     gingerGroup.add(p);
   }
   const chopsticks = new Group();
-  const stickGeo = keep(new CylinderGeometry(0.025, 0.045, 3.2, 8));
+  const stickGeo = keep(new CylinderGeometry(0.022, 0.042, 3.2, 12));
   [-0.07, 0.07].forEach((off) => {
-    const st = new Mesh(stickGeo, wood);
+    const st = new Mesh(stickGeo, stickWood);
     st.rotation.set(0, 0, Math.PI / 2 + off);
     st.position.set(0, off * 2, 0);
     chopsticks.add(st);
@@ -246,7 +312,8 @@ export function createSushiScene(canvas, { lite = false, onReady } = {}) {
   // ---------- Theme ----------
   function applyTheme() {
     const dark = document.documentElement.dataset.theme !== 'light';
-    ambient.intensity = dark ? 1.4 : 2.1;
+    renderer.toneMappingExposure = dark ? 1.0 : 1.12;
+    ambient.intensity = dark ? 0.3 : 0.5;
     shadowMat.opacity = dark ? 0.45 : 0.22;
   }
   applyTheme();
@@ -411,19 +478,19 @@ export function createSushiScene(canvas, { lite = false, onReady } = {}) {
         z = lerp(z, pz, plated);
         if (plated > 0) q.slerp(qStand, plated);
         dummy.position.set(x, y, z);
-        dummy.quaternion.copy(q);
-        dummy.scale.setScalar(1);
+        dummy.quaternion.copy(q).multiply(qSpin.setFromAxisAngle(AXIS_Y, pieceJitter[i].r));
+        dummy.scale.set(pieceJitter[i].s, 1, pieceJitter[i].s);
         dummy.updateMatrix();
         riceIM.setMatrixAt(i, dummy.matrix);
         noriIM.setMatrixAt(i, dummy.matrix);
         for (let k = 0; k < 3; k++) {
           m4.multiplyMatrices(dummy.matrix, FILL_OFFSETS[k]);
-          fillIM.setMatrixAt(i * 3 + k, m4);
+          fillIMs[k].setMatrixAt(i, m4);
         }
       }
-      riceIM.instanceMatrix.needsUpdate = true;
-      noriIM.instanceMatrix.needsUpdate = true;
-      fillIM.instanceMatrix.needsUpdate = true;
+      [riceIM, noriIM, ...fillIMs].forEach((m) => {
+        m.instanceMatrix.needsUpdate = true;
+      });
     }
 
     // Plate, garnish and chopsticks
