@@ -1,6 +1,5 @@
 import { useLanguage } from '../../context/LanguageContext';
 import { site } from '../../data/site';
-import Button from '../ui/Button';
 import Kicker from '../ui/Kicker';
 import ContactForm from './ContactForm';
 
@@ -31,7 +30,7 @@ export default function Visit() {
 
           <dl className="flex flex-col gap-4" data-reveal>
             {[
-              [t.visit.address, <span key="a">{site.address}</span>],
+              [t.visit.address, <span key="a">{site.area}</span>],
               [
                 t.visit.phone,
                 <span key="p" className="flex flex-wrap gap-x-3">
@@ -56,15 +55,9 @@ export default function Visit() {
             ))}
           </dl>
 
-          <ul className="flex flex-wrap gap-2.5" data-reveal>
-            {site.socials.map((s) => (
-              <li key={s.name}>
-                <Button href={s.href} variant="line" size="sm" target="_blank" rel="noopener noreferrer">
-                  {s.name}
-                </Button>
-              </li>
-            ))}
-          </ul>
+          <p className="text-sm text-muted" data-reveal>
+            {t.demo.contact}
+          </p>
         </div>
 
         <div className="flex flex-col gap-6">

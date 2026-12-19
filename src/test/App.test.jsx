@@ -12,10 +12,10 @@ function setup() {
 }
 
 describe('Asian Taste landing page', () => {
-  it('renders the hero with the real phone number', () => {
+  it('renders the hero and says the site is a demo', () => {
     setup();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('AsianTaste');
-    expect(screen.getAllByRole('link', { name: '+212 642 420823' })[0]).toHaveAttribute('href', 'tel:+212642420823');
+    expect(screen.getByText(/Asian Taste is not a real restaurant/)).toBeInTheDocument();
   });
 
   it('switches to French and back', async () => {

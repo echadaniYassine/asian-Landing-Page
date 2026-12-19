@@ -1,11 +1,9 @@
 import { useLanguage } from '../../context/LanguageContext';
-import { site } from '../../data/site';
 import Button from '../ui/Button';
 
 /** "Ready to taste?": the stage where the 3D pieces are plated. */
 export default function Closing() {
   const { t } = useLanguage();
-  const whatsapp = site.socials.find((s) => s.name === 'WhatsApp');
   return (
     <section aria-labelledby="closing-title" className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 lg:px-20 lg:py-32">
       <div className="grid items-center gap-10 overflow-hidden rounded-[40px] border border-line bg-surface/70 p-6 md:p-12 lg:grid-cols-[1fr_1.1fr] lg:p-16">
@@ -20,9 +18,9 @@ export default function Closing() {
             {t.closing.text}
           </p>
           <div className="flex flex-col gap-3 sm:flex-row" data-reveal>
-            <Button href={site.phones[0].href}>{t.nav.call}</Button>
-            <Button href={whatsapp.href} variant="line" target="_blank" rel="noopener noreferrer">
-              {t.closing.whatsapp}
+            <Button href="#contact">{t.nav.call}</Button>
+            <Button href="#menu" variant="line">
+              {t.hero.cta}
             </Button>
           </div>
         </div>

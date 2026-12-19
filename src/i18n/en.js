@@ -1,6 +1,6 @@
 const en = {
   meta: {
-    description: 'Asian Taste, authentic Japanese cuisine in Maarif, Casablanca.',
+    description: 'Asian Taste, a demo landing page for a Japanese restaurant in Casablanca. Portfolio project by Yassine Echadani.',
   },
   a11y: {
     skip: 'Skip to content',
@@ -12,13 +12,19 @@ const en = {
     prev: 'Previous dishes',
     next: 'Next dishes',
   },
-  nav: { story: 'Story', menu: 'Menu', visit: 'Visit', contact: 'Contact', call: 'Call to reserve' },
+  nav: { story: 'Story', menu: 'Menu', visit: 'Visit', contact: 'Contact', call: 'Book a table' },
+  demo: {
+    badge: 'Demo',
+    note: 'This is a portfolio demo by Yassine Echadani. Asian Taste is not a real restaurant: the address, phone numbers, email, opening hours and prices are placeholders.',
+    contact: 'Demo contact details, for illustration only.',
+  },
   hero: {
     kicker: 'Authentic Japanese cuisine',
     title1: 'Asian',
     title2: 'Taste',
     text: 'Discover the ultimate sushi experience in the heart of Casablanca, at our restaurant in Maarif.',
     cta: 'See the menu',
+    find: 'Find us',
     location: 'Maarif, Casablanca',
     scroll: 'Scroll to taste',
     imageAlt: 'A poke bowl with salmon, edamame, seaweed salad and radish',
@@ -44,8 +50,7 @@ const en = {
   closing: {
     kicker: 'Your table',
     title: 'Ready to taste?',
-    text: 'Call us to reserve a table, or send us a message on WhatsApp.',
-    whatsapp: 'WhatsApp',
+    text: 'Send us a message to book a table.',
     imageAlt: 'A platter of sushi rolls',
   },
   menu: {

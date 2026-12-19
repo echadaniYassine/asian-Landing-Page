@@ -1,5 +1,4 @@
 import { useLanguage } from '../../context/LanguageContext';
-import { site } from '../../data/site';
 import Button from '../ui/Button';
 import Kicker from '../ui/Kicker';
 
@@ -39,8 +38,8 @@ export default function Hero() {
           </p>
           <div className="flex flex-col gap-3 sm:flex-row sm:gap-3.5" data-hero-fade>
             <Button href="#menu">{t.hero.cta}</Button>
-            <Button href={site.phones[0].href} variant="line">
-              {site.phones[0].display}
+            <Button href="#visit" variant="line">
+              {t.hero.find}
             </Button>
           </div>
         </div>

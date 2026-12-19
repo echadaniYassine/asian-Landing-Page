@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
-import { site } from '../../data/site';
 import Wordmark from '../ui/Wordmark';
 import ThemeToggle from '../ui/ThemeToggle';
 import LanguageSwitch from '../ui/LanguageSwitch';
@@ -46,9 +45,17 @@ export default function Header() {
         }`}
       >
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-4 md:px-10 lg:px-20 lg:py-6">
-          <a href="#top" onClick={() => setOpen(false)}>
-            <Wordmark size="sm" />
-          </a>
+          <span className="flex items-center gap-2.5">
+            <a href="#top" onClick={() => setOpen(false)}>
+              <Wordmark size="sm" />
+            </a>
+            <a
+              href="#demo-note"
+              className="hidden rounded-full border border-accent-2/50 px-2.5 py-1 text-[11px] font-semibold tracking-[0.1em] text-accent-2 uppercase sm:inline-block"
+            >
+              {t.demo.badge}
+            </a>
+          </span>
 
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center gap-10">
@@ -66,7 +73,7 @@ export default function Header() {
             <LanguageSwitch />
             <ThemeToggle labels={t.a11y} />
             <span className="hidden md:block">
-              <Button href={site.phones[0].href} size="sm">
+              <Button href="#contact" size="sm">
                 {t.nav.call}
               </Button>
             </span>
@@ -97,7 +104,7 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <Button href={site.phones[0].href} className="mt-6 w-full">
+          <Button href="#contact" onClick={() => setOpen(false)} className="mt-6 w-full">
             {t.nav.call}
           </Button>
         </nav>
