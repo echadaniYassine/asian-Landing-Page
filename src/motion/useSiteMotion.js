@@ -28,8 +28,8 @@ export default function useSiteMotion() {
       const intro = gsap.timeline({ defaults: { ease: 'power4.out' } });
       intro
         .from('[data-hero-line]', { yPercent: 110, duration: 1.2, stagger: 0.12 })
-        .from('[data-hero-visual]', { scale: 0.9, autoAlpha: 0, duration: 1.4 }, 0.1)
-        .from('[data-hero-fade]', { y: 24, autoAlpha: 0, duration: 0.9, stagger: 0.1 }, 0.45);
+        .from('[data-hero-visual]', { scale: 0.92, y: 30, duration: 1.4 }, 0.1)
+        .from('[data-hero-fade]', { y: 24, opacity: 0, duration: 0.9, stagger: 0.1 }, 0.45);
 
       // Parallax layers: data-speed > 0 moves slower than the page, < 0 faster.
       gsap.utils.toArray('[data-speed]').forEach((el) => {
@@ -47,11 +47,12 @@ export default function useSiteMotion() {
       });
 
       // Section reveals, batched so items that enter together stagger.
-      gsap.set('[data-reveal]', { y: 36, autoAlpha: 0 });
+      // Opacity only (not visibility), so hidden items stay in the accessibility tree.
+      gsap.set('[data-reveal]', { y: 36, opacity: 0 });
       ScrollTrigger.batch('[data-reveal]', {
         start: 'top 88%',
         once: true,
-        onEnter: (els) => gsap.to(els, { y: 0, autoAlpha: 1, duration: 0.9, ease: 'power3.out', stagger: 0.08, overwrite: true }),
+        onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', stagger: 0.08, overwrite: true }),
       });
     });
 

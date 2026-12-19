@@ -46,7 +46,7 @@ export default function Header() {
         }`}
       >
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-4 md:px-10 lg:px-20 lg:py-6">
-          <a href="#top" aria-label="Asian Taste" onClick={() => setOpen(false)}>
+          <a href="#top" onClick={() => setOpen(false)}>
             <Wordmark size="sm" />
           </a>
 
