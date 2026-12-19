@@ -7,20 +7,24 @@ import Story from './components/sections/Story';
 import Menu from './components/sections/Menu';
 import Visit from './components/sections/Visit';
 import Footer from './components/layout/Footer';
+import SceneBackground from './components/layout/SceneBackground';
 import useSiteMotion from './motion/useSiteMotion';
 
 function Site() {
   useSiteMotion();
   return (
     <>
+      <SceneBackground />
       <Header />
-      <main id="main">
+      <main id="main" className="relative z-10">
         <Hero />
         <Story />
         <Menu />
         <Visit />
       </main>
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </>
   );
 }

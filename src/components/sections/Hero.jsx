@@ -2,7 +2,6 @@ import { useLanguage } from '../../context/LanguageContext';
 import { site } from '../../data/site';
 import Button from '../ui/Button';
 import Kicker from '../ui/Kicker';
-import HeroScene from './HeroScene';
 
 function SplitWord({ word }) {
   return (
@@ -26,7 +25,6 @@ export default function Hero() {
         <span data-speed="0.3" className="absolute top-16 right-[-4%] font-display text-[clamp(300px,40vw,560px)] leading-none font-bold text-ink opacity-[0.05]">
           味
         </span>
-        <HeroScene />
       </div>
 
       <div className="mx-auto grid min-h-svh max-w-[1440px] items-center gap-10 px-5 pt-28 pb-16 md:px-10 lg:grid-cols-[1.05fr_1fr] lg:px-20 lg:pt-32">
