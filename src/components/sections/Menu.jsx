@@ -3,12 +3,14 @@ import { useLanguage } from '../../context/LanguageContext';
 import { categories, dishes } from '../../data/menu';
 import Kicker from '../ui/Kicker';
 import DishCard from './DishCard';
+import usePinnedTrack from '../../motion/usePinnedTrack';
 
 export default function Menu() {
   const { t } = useLanguage();
   const [filter, setFilter] = useState('all');
   const [progress, setProgress] = useState(0);
   const trackRef = useRef(null);
+  const sectionRef = useRef(null);
 
   const visible = dishes.filter((d) => filter === 'all' || d.category === filter);
 
@@ -32,18 +34,30 @@ export default function Menu() {
     };
   }, [filter, updateProgress]);
 
+  usePinnedTrack(sectionRef, trackRef, [filter]);
+
   const scrollByCard = (dir) => {
     const el = trackRef.current;
     if (!el) return;
     const card = el.querySelector('article');
     const step = card ? card.offsetWidth + 24 : 360;
+    const st = el.pinTrigger;
+    if (st) {
+      // Pinned on desktop: move the page, which moves the track.
+      const max = el.scrollWidth - el.clientWidth;
+      const next = Math.min(1, Math.max(0, (el.scrollLeft + dir * step) / max));
+      const top = st.start + next * (st.end - st.start);
+      if (window.lenis) window.lenis.scrollTo(top);
+      else window.scrollTo({ top, behavior: 'smooth' });
+      return;
+    }
     el.scrollBy({ left: dir * step, behavior: 'smooth' });
   };
 
   const shown = Math.min(visible.length, Math.max(1, Math.round(progress * (visible.length - 1)) + 1));
 
   return (
-    <section id="menu" aria-labelledby="menu-title" className="overflow-hidden bg-surface" data-menu-section>
+    <section ref={sectionRef} id="menu" aria-labelledby="menu-title" className="overflow-hidden bg-surface" data-menu-section>
       <div className="mx-auto flex max-w-[1440px] flex-col gap-10 py-24 lg:gap-12 lg:py-32">
         <div className="flex flex-col justify-between gap-8 px-5 md:px-10 lg:flex-row lg:items-end lg:px-20">
           <div className="flex flex-col gap-6">
