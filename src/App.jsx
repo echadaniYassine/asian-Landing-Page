@@ -5,7 +5,7 @@ import { LanguageProvider } from './context/LanguageContext';
 import Header from './components/layout/Header';
 import Hero from './components/sections/Hero';
 import Story from './components/sections/Story';
-import Main from './components/main';
+import Menu from './components/sections/Menu';
 import Footer from './components/footer';
 
 function App() {
@@ -17,7 +17,7 @@ function App() {
           <main id="main">
             <Hero />
             <Story />
-            <Main />
+            <Menu />
           </main>
           <Footer />
         </Router>
