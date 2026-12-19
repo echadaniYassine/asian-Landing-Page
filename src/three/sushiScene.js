@@ -39,6 +39,7 @@ import {
   dotTexture,
   glowTexture,
   noriTexture,
+  petalTexture,
   riceTextures,
   salmonTexture,
   woodTextures,
@@ -309,12 +310,70 @@ export function createSushiScene(canvas, { lite = false, onReady } = {}) {
   plate.position.y = -0.55;
   content.add(plate, chopsticks);
 
+  // ---------- Sakura petals drifting across the whole page ----------
+  // They live in the scene, not in the roll, so they keep falling while the roll travels.
+  const PETALS = lite ? 14 : 30;
+  const petalMat = keep(
+    new MeshBasicMaterial({ map: keep(petalTexture()), transparent: true, opacity: 0.42, side: DoubleSide, depthWrite: false, toneMapped: false }),
+  );
+  const petalsIM = new InstancedMesh(keep(petalGeometry({ notch: true, cup: 0.35 })), petalMat, PETALS);
+  petalsIM.frustumCulled = false;
+  petalsIM.renderOrder = 2;
+  scene.add(petalsIM);
+  const petalState = Array.from({ length: PETALS }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    z: MathUtils.randFloat(-3, 3),
+    size: MathUtils.randFloat(0.14, 0.24),
+    fall: MathUtils.randFloat(0.18, 0.35),
+    sway: MathUtils.randFloat(0.3, 0.8),
+    phase: Math.random() * Math.PI * 2,
+    spin: new Vector3(MathUtils.randFloatSpread(1.6), MathUtils.randFloatSpread(1.2), MathUtils.randFloatSpread(1.6)),
+    tone: Math.floor(Math.random() * 3),
+  }));
+  const petalEuler = new Euler();
+  let lastScroll = window.scrollY;
+
+  function updatePetals(t, dt) {
+    const scrollDelta = window.scrollY - lastScroll;
+    lastScroll = window.scrollY;
+    for (let i = 0; i < PETALS; i++) {
+      const p = petalState[i];
+      const depth = camera.position.z - p.z;
+      const viewH = 2 * depth * Math.tan(MathUtils.degToRad(camera.fov / 2));
+      const viewW = viewH * camera.aspect;
+      // falling, plus a little push from scrolling so they feel part of the page
+      p.y += (p.fall * dt) / viewH * 2 + (scrollDelta / window.innerHeight) * 0.25;
+      if (p.y > 1.08) {
+        p.y -= 1.16;
+        p.x = Math.random();
+      } else if (p.y < -0.08) p.y += 1.16;
+      const wx = (p.x - 0.5) * viewW * 1.05 + Math.sin(t * p.sway + p.phase) * 0.35;
+      const wy = (0.5 - p.y) * viewH;
+      dummy.position.set(wx, wy, p.z);
+      petalEuler.set(p.phase + t * p.spin.x, t * p.spin.y, p.phase * 0.5 + t * p.spin.z);
+      dummy.quaternion.setFromEuler(petalEuler);
+      dummy.scale.setScalar(p.size * (depth / 12));
+      dummy.updateMatrix();
+      petalsIM.setMatrixAt(i, dummy.matrix);
+    }
+    petalsIM.instanceMatrix.needsUpdate = true;
+  }
+
   // ---------- Theme ----------
+  const petalTone = new Color();
   function applyTheme() {
-    const dark = document.documentElement.dataset.theme !== 'light';
+    const root = document.documentElement;
+    const dark = root.dataset.theme !== 'light';
     renderer.toneMappingExposure = dark ? 1.0 : 1.12;
     ambient.intensity = dark ? 0.3 : 0.5;
     shadowMat.opacity = dark ? 0.45 : 0.22;
+    // petals take the site colours: accent red, gold and a soft blossom pink
+    const css = getComputedStyle(root);
+    const tones = [css.getPropertyValue('--at-accent').trim() || '#b3302a', css.getPropertyValue('--at-accent-2').trim() || '#d9a54a', dark ? '#f2c9cf' : '#e9a7b1'];
+    petalMat.opacity = dark ? 0.45 : 0.5;
+    for (let i = 0; i < PETALS; i++) petalsIM.setColorAt(i, petalTone.set(tones[petalState[i].tone]));
+    if (petalsIM.instanceColor) petalsIM.instanceColor.needsUpdate = true;
   }
   applyTheme();
   const mo = new MutationObserver(applyTheme);
@@ -537,6 +596,7 @@ export function createSushiScene(canvas, { lite = false, onReady } = {}) {
       readPage();
     }
     update(time, dt);
+    updatePetals(time, dt);
     renderer.render(scene, camera);
     frames += 1;
     if (frames === 3) onReady?.();
