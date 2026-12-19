@@ -35,6 +35,19 @@ const en = {
     cta: 'Explore our menu',
     imageAlt: 'A wooden sushi boat filled with assorted rolls',
   },
+  craft: {
+    kicker: 'From the counter',
+    title: 'Prepared with precision',
+    text: 'Every roll is made by hand by expert sushi chefs, with ingredients sourced fresh daily.',
+    imageAlt: 'A wooden sushi boat with California rolls',
+  },
+  closing: {
+    kicker: 'Your table',
+    title: 'Ready to taste?',
+    text: 'Call us to reserve a table, or send us a message on WhatsApp.',
+    whatsapp: 'WhatsApp',
+    imageAlt: 'A platter of sushi rolls',
+  },
   menu: {
     kicker: 'Signature menu',
     title: 'Our signature menu',

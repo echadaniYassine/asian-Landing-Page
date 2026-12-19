@@ -35,6 +35,19 @@ const fr = {
     cta: 'Découvrir le menu',
     imageAlt: 'Un bateau à sushi en bois rempli de rolls variés',
   },
+  craft: {
+    kicker: 'Au comptoir',
+    title: 'Préparé avec précision',
+    text: 'Chaque roll est préparé à la main par des chefs sushi expérimentés, avec des ingrédients choisis frais chaque jour.',
+    imageAlt: 'Un bateau à sushi en bois avec des California rolls',
+  },
+  closing: {
+    kicker: 'Votre table',
+    title: 'Prêt à goûter ?',
+    text: 'Appelez-nous pour réserver une table, ou écrivez-nous sur WhatsApp.',
+    whatsapp: 'WhatsApp',
+    imageAlt: 'Un plateau de rolls',
+  },
   menu: {
     kicker: 'Menu signature',
     title: 'Notre menu signature',
