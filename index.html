@@ -7,6 +7,16 @@
     <meta name="theme-color" content="#120F0D" />
     <meta name="description" content="Asian Taste, authentic Japanese cuisine in Maarif, Casablanca." />
     <title>Asian Taste</title>
+    <script>
+      // Set the theme before the first paint to avoid a flash.
+      (function () {
+        try {
+          var t = localStorage.getItem('asian-taste-theme');
+          if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          document.documentElement.dataset.theme = t;
+        } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

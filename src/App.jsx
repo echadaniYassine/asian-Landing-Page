@@ -1,5 +1,6 @@
 import React from 'react';
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router } from 'react-router-dom';
+import { ThemeProvider } from './context/ThemeContext';
 import Hero from './components/hero';
 import Header from './components/header';
 import About from './components/About';
@@ -8,16 +9,15 @@ import Footer from './components/footer';
 
 function App() {
   return (
-    <Router>
-      <>
+    <ThemeProvider>
+      <Router>
         <Header />
         <Hero />
         <About />
         <Main />
         <Footer />
-      </>
-
-    </Router>
+      </Router>
+    </ThemeProvider>
   );
 }
 
