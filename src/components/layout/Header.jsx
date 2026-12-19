@@ -65,9 +65,11 @@ export default function Header() {
           <div className="flex items-center gap-2.5 md:gap-3.5">
             <LanguageSwitch />
             <ThemeToggle labels={t.a11y} />
-            <Button href={site.phones[0].href} size="sm" className="hidden md:inline-flex">
-              {t.nav.call}
-            </Button>
+            <span className="hidden md:block">
+              <Button href={site.phones[0].href} size="sm">
+                {t.nav.call}
+              </Button>
+            </span>
             <button
               type="button"
               className="grid size-10 place-items-center rounded-full border border-line lg:hidden"

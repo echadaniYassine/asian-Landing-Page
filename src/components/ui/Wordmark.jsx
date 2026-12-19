@@ -6,7 +6,7 @@ export default function Wordmark({ size = 'md' }) {
       <span aria-hidden="true" className={`grid place-items-center rounded-full bg-accent font-display font-bold text-on-accent ${badge}`}>
         味
       </span>
-      <span className={`font-display font-bold text-ink ${word}`}>Asian Taste</span>
+      <span className={`font-display font-bold whitespace-nowrap text-ink ${word}`}>Asian Taste</span>
     </span>
   );
 }
