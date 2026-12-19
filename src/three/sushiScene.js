@@ -169,7 +169,7 @@ export function createSushiScene(canvas, { lite = false, onReady } = {}) {
   const noriMap = keep(noriTexture());
   noriMap.repeat.set(2, 1);
   const nori = keep(
-    new MeshPhysicalMaterial({ map: noriMap, bumpMap: noriMap, bumpScale: 1.2, roughness: 0.5, sheen: 0.3, sheenColor: '#30472c', sheenRoughness: 0.5, side: DoubleSide }),
+    new MeshPhysicalMaterial({ map: noriMap, bumpMap: noriMap, bumpScale: 1.2, roughness: 0.5, sheen: 0.3, sheenColor: '#30472c', sheenRoughness: 0.5, envMapIntensity: 0.35, side: DoubleSide }),
   );
   const bambooTex = woodTextures('#d2b072');
   const bamboo = keep(new MeshStandardMaterial({ map: keep(bambooTex.map), bumpMap: keep(bambooTex.bump), bumpScale: 1.5, roughness: 0.55, transparent: true }));
