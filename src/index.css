@@ -95,3 +95,14 @@ html.lenis body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Hero steam and scroll cue */
+@keyframes steam {
+  0% { opacity: 0; transform: translateY(20px) scaleY(0.8); stroke-dasharray: 0 400; }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-30px) scaleY(1.1); stroke-dasharray: 400 0; }
+}
+@keyframes scroll-cue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
