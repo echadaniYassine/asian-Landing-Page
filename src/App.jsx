@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
+import { LanguageProvider } from './context/LanguageContext';
 import Hero from './components/hero';
 import Header from './components/header';
 import About from './components/About';
@@ -10,6 +11,7 @@ import Footer from './components/footer';
 function App() {
   return (
     <ThemeProvider>
+      <LanguageProvider>
       <Router>
         <Header />
         <Hero />
@@ -17,6 +19,7 @@ function App() {
         <Main />
         <Footer />
       </Router>
+      </LanguageProvider>
     </ThemeProvider>
   );
 }
