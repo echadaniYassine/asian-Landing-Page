@@ -13,9 +13,10 @@ function canRender3D() {
 }
 
 /**
- * The 3D turntable behind the whole site. Three.js loads in its own chunk:
- * after the page is idle on desktop, and after the first touch or scroll (or 4 s)
- * on phones, so it never delays the first paint.
+ * The 3D sushi roll that is made as you scroll (see three/sushiScene.js).
+ * Three.js loads in its own chunk: after the page is idle on desktop, and after the
+ * first touch or scroll (or 4 s) on phones, so it never delays the first paint.
+ * Until it is ready, and whenever it is off, the photos in the slots are shown instead.
  */
 export default function SceneBackground() {
   const canvasRef = useRef(null);
@@ -33,10 +34,16 @@ export default function SceneBackground() {
       (navigator.deviceMemory ?? 8) <= 4;
 
     const start = () =>
-      import('../../three/foodScene')
-        .then(({ createFoodScene }) => {
+      import('../../three/sushiScene')
+        .then(({ createSushiScene }) => {
           if (cancelled || !canvasRef.current) return;
-          dispose = createFoodScene(canvasRef.current, { lite, onReady: () => setVisible(true) });
+          dispose = createSushiScene(canvasRef.current, {
+            lite,
+            onReady: () => {
+              document.documentElement.dataset.scene = 'on';
+              setVisible(true);
+            },
+          });
         })
         .catch((err) => console.warn('3D scene disabled:', err));
 
@@ -62,6 +69,7 @@ export default function SceneBackground() {
       cancelled = true;
       cleanupStart();
       dispose?.();
+      delete document.documentElement.dataset.scene;
       setVisible(false);
     };
   }, [reduced]);
@@ -69,7 +77,7 @@ export default function SceneBackground() {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none fixed inset-x-0 top-0 z-0 h-lvh transition-opacity duration-1000 ${visible ? 'opacity-60 dark:opacity-80' : 'opacity-0'}`}
+      className={`pointer-events-none fixed inset-x-0 top-0 z-20 h-lvh transition-opacity duration-700 ${visible ? 'opacity-100' : 'opacity-0'}`}
     >
       <canvas ref={canvasRef} className="block size-full" />
     </div>

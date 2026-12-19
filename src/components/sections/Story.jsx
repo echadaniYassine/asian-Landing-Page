@@ -7,7 +7,7 @@ export default function Story() {
   return (
     <section id="story" aria-labelledby="story-title" className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 lg:px-20 lg:py-36">
       <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
-        <div className="relative isolate aspect-square overflow-hidden rounded-[40px] bg-surface" data-reveal>
+        <div className="relative isolate aspect-square overflow-hidden rounded-[40px] bg-surface" data-reveal data-scene-anchor="1">
           <span aria-hidden="true" data-speed="0.2" className="absolute top-4 right-6 font-display text-[clamp(120px,16vw,220px)] leading-none font-bold text-ink opacity-5">
             物語
           </span>
@@ -22,6 +22,7 @@ export default function Story() {
             loading="lazy"
             decoding="async"
             alt={t.story.imageAlt}
+            data-scene-fallback
             className="relative m-auto h-auto w-[90%] pt-[5%]"
           />
         </div>

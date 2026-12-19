@@ -45,7 +45,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative mx-auto aspect-square w-full max-w-[640px]" data-hero-visual>
+        <div className="relative mx-auto aspect-square w-full max-w-[640px]" data-hero-visual data-scene-anchor="0">
           <div data-speed="0.05" aria-hidden="true" className="absolute inset-[-6%] rounded-full border border-accent-2/35" />
           <div data-speed="0.1" aria-hidden="true" className="absolute inset-[3%] rounded-full border-[1.5px] border-accent-2" />
           <div data-speed="0.18" aria-hidden="true" className="absolute inset-[11%] rounded-full bg-accent" />
@@ -59,6 +59,7 @@ export default function Hero() {
             height="632"
             alt={t.hero.imageAlt}
             fetchPriority="high"
+            data-scene-fallback
             className="relative h-auto w-full drop-shadow-2xl"
           />
           <p className="absolute right-0 bottom-[6%] flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-3 text-sm font-medium shadow-lg">

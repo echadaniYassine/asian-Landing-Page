@@ -68,10 +68,6 @@
   ::selection {
     @apply bg-accent text-on-accent;
   }
-  /* A soft halo in the page colour keeps text readable over the 3D scene. */
-  main :where(h1, h2, p, dt, dd, li) {
-    text-shadow: 0 0 18px var(--at-bg), 0 0 4px var(--at-bg);
-  }
   :focus-visible {
     @apply outline-2 outline-offset-4 outline-accent-2;
   }
@@ -109,4 +105,13 @@ html.lenis body {
 @keyframes scroll-cue {
   0% { transform: translateY(-100%); }
   100% { transform: translateY(200%); }
+}
+
+/* When the 3D roll is running, it takes the place of the photos in its slots. */
+[data-scene-fallback] {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+html[data-scene="on"] [data-scene-fallback] {
+  opacity: 0;
+  transform: scale(0.96);
 }

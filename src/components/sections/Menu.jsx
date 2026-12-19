@@ -57,7 +57,7 @@ export default function Menu() {
   const shown = Math.min(visible.length, Math.max(1, Math.round(progress * (visible.length - 1)) + 1));
 
   return (
-    <section ref={sectionRef} id="menu" aria-labelledby="menu-title" className="overflow-hidden bg-surface/75" data-menu-section>
+    <section ref={sectionRef} id="menu" aria-labelledby="menu-title" className="overflow-hidden bg-surface" data-menu-section>
       <div className="mx-auto flex max-w-[1440px] flex-col gap-10 py-24 lg:gap-12 lg:py-32">
         <div className="flex flex-col justify-between gap-8 px-5 md:px-10 lg:flex-row lg:items-end lg:px-20">
           <div className="flex flex-col gap-6">
